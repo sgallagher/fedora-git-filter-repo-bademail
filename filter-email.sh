@@ -163,7 +163,7 @@ process_package() {
     # Clone a mirror repository from the full clone
     # This is similar to a bare repository, but it will include the
     # refs/archive/ refs
-    git clone --mirror "$OUTPUT_DIR/full/$package" "$OUTPUT_DIR/mirror/$package"
+    git clone --mirror "$OUTPUT_DIR/full/$package" "$OUTPUT_DIR/bare/$package"
 }
 
 
