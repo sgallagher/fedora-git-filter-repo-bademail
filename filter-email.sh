@@ -130,8 +130,8 @@ re_add_remote_refs() {
     git remote update origin
 
     # Add all remote refs to refs/archive/
-    git for-each-ref --format='%(refname)' refs/remotes/origin/ | while read -r ref; do
-        git update-ref -m "Archiving remote ref: $ref" "refs/archive/$ref" "$ref"
+    git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin/ | while read -r ref; do
+        git update-ref -m "Archiving remote ref: $ref" "refs/archive/bademail/$ref" "refs/remotes/origin/$ref"
     done
 
     # Drop the remote "origin" again so its refs aren't copied when we clone the bare repository
