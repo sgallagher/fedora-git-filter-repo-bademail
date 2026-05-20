@@ -178,6 +178,13 @@ clone_bare_repository() {
 }
 
 
+# Check that git-filter-repo is installed
+if ! git filter-repo --version &> /dev/null; then
+    echo "Please run 'dnf install git-filter-repo' first"
+    exit 1
+fi
+
+
 # Open the provided package list and read each line into an array
 packages=()
 while read -r package; do
