@@ -167,17 +167,6 @@ process_package() {
 }
 
 
-clone_bare_repository() {
-    local package="$1"
-    echo "Cloning bare repository for package: $package"
-
-    git clone --bare "$OUTPUT_DIR/full/$package" "$OUTPUT_DIR/bare/$package"
-    pushd "$OUTPUT_DIR/bare/$package"
-
-    popd
-}
-
-
 # Check that git-filter-repo is installed
 if ! git filter-repo --version &> /dev/null; then
     echo "Please run 'dnf install git-filter-repo' first"
