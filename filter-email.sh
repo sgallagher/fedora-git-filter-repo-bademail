@@ -153,7 +153,7 @@ process_package() {
     # Run git filter-repo to fix the email addresses
     # This completely rewrites the git history and is very destructive, which
     # is why we are doing this on a fresh clone of the repository.
-    git filter-repo --email-callback "def email_callback(email): return email.replace('@redhat.com', '@example.com')"
+    git filter-repo  --email-callback 'return email.replace(b" <akurtako@redhat.com", b"akurtako@redhat.com")'
 
     # Add all remote refs to refs/archive/
     re_add_remote_refs "$dist_git_url"
