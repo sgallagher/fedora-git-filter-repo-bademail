@@ -146,7 +146,7 @@ process_package() {
 
     # Clone the package's dist-git repository
     dist_git_url="https://src.fedoraproject.org/rpms/$package.git"
-    git clone "$dist_git_url"
+    git clone --origin origin "$dist_git_url"
 
     pushd "$OUTPUT_DIR/full/$package"
 
