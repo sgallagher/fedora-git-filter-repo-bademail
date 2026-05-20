@@ -197,17 +197,6 @@ done
 
 popd # "$OUTPUT_DIR/full"
 
-pushd "$OUTPUT_DIR/bare"
-# for each package, clone a bare repository from the full clone
-for package in "${packages[@]}"; do
-    # Skip empty lines
-    if [ -z "$package" ]; then
-        continue
-    fi
-
-    clone_bare_repository "$package"
-done
-
 # ^^^  TERMINATE YOUR CODE BEFORE THE BOTTOM ARGBASH MARKER  ^^^
 
 # ] <-- needed because of Argbash
