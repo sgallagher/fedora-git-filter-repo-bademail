@@ -199,7 +199,7 @@ for package in "${packages[@]}"; do
         continue
     fi
 
-    fix_email_addresses "$output_dir" "$package"
+    process_package "$package"
 done
 
 popd # "$OUTPUT_DIR/full"
